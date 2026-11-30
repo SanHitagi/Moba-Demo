@@ -1,0 +1,23 @@
+﻿# ── Unreal generated ──
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Package/
+Build/Windows/FileOpenOrder/
+*.slnx
+
+# ── IDE ──
+.vs/
+.idea/
+*.sln
+*.suo
+*.VC.db
+*.opensdf
+*.sdf
+*.xcodeproj
+*.xcworkspace
+
+# ── OS ──
+Thumbs.db
+.DS_Store
