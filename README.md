@@ -5,7 +5,7 @@
 - 引擎版本：**UE 5.8.4**
 - 语言：**C++（框架层）+ Blueprint（内容层）**
 - 玩法参考：英雄联盟
-- 演示视频：BV1xz1XzxEfA
+- 演示视频：[BV1xz1XzxEfA](https://www.bilibili.com/video/BV1xz1XzxEfA)
 
 ---
 
