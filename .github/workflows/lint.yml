@@ -1,0 +1,53 @@
+﻿name: Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  python-lint:
+    name: Python syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pyflakes
+        run: pip install pyflakes
+
+      - name: Run pyflakes
+        run: |
+          if ls Content/Python/*.py >/dev/null 2>&1; then
+            pyflakes Content/Python/*.py
+            echo "Python 检查通过"
+          else
+            echo "没有找到 Python 脚本，跳过"
+          fi
+
+  csv-check:
+    name: CSV header check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check items.csv header
+        run: |
+          f="Content/Python/items.csv"
+          if [ ! -f "$f" ]; then
+            echo "没有 $f，跳过"
+            exit 0
+          fi
+          head -1 "$f"
+          for col in ItemId DisplayName Price; do
+            if ! head -1 "$f" | grep -q "$col"; then
+              echo "缺少列: $col"
+              exit 1
+            fi
+          done
+          echo "表头检查通过"
