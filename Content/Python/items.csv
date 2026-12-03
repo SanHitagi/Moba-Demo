@@ -1,0 +1,3 @@
+﻿ItemId,DisplayName,Price,Description,Icon,StatEffects
+LongSword,长剑,350,基础攻击装备,/Game/Asset/Item/1036,/Game/Blueprint/GAS/Effect/Item/GE_LongSword
+DoransSword,多兰之剑,500,多兰之剑,/Game/Asset/Item/1055,/Game/Blueprint/GAS/Effect/Item/GE_DoransSword
