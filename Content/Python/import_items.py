@@ -6,6 +6,7 @@ from ue_utils import validate_header, build_effect_paths_from_row
 CSV_PATH = r"E:\Unreal\Projicts\LOLDemo\Content\Python\items.csv"
 CATALOG_PATH = "/Game/Blueprint/Data/DA_ItemData"
 
+
 def main():
     unreal.log("[Import] start")
 
@@ -18,8 +19,8 @@ def main():
         rows = list(reader)
         fieldnames = reader.fieldnames
 
-    # ★ 新增：校验表头
-    missing = validate_header(reader.fieldnames)
+    # 校验表头
+    missing = validate_header(fieldnames)
     if missing:
         unreal.log_error("[Import] CSV 缺少列: " + ", ".join(missing))
         return
@@ -57,5 +58,6 @@ def main():
     catalog.set_editor_property("ItemsData", new_items)
     unreal.EditorAssetLibrary.save_loaded_asset(catalog)
     unreal.log("[Import] done, count = " + str(len(new_items)))
+
 
 main()
