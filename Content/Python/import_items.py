@@ -14,8 +14,9 @@ def main():
         return
 
     with open(CSV_PATH, "r", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
         rows = list(reader)
+        fieldnames = reader.fieldnames
 
     # ★ 新增：校验表头
     missing = validate_header(reader.fieldnames)
