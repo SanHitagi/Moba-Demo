@@ -51,3 +51,12 @@ jobs:
             fi
           done
           echo "表头检查通过"
+          
+      - name: Run pytest
+        run: |
+          if ls Content/Python/test_*.py >/dev/null 2>&1; then
+            pip install pytest
+            pytest Content/Python/ -v
+          else
+            echo "没有测试文件，跳过"
+          fi

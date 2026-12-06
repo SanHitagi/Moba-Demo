@@ -1,6 +1,8 @@
 ﻿import unreal
 import csv
 
+from ue_utils import validate_header, build_effect_paths_from_row
+
 CSV_PATH = r"E:\Unreal\Projicts\LOLDemo\Content\Python\items.csv"
 CATALOG_PATH = "/Game/Blueprint/Data/DA_ItemData"
 
@@ -13,6 +15,13 @@ def main():
 
     with open(CSV_PATH, "r", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
+        rows = list(reader)
+
+    # ★ 新增：校验表头
+    missing = validate_header(reader.fieldnames)
+    if missing:
+        unreal.log_error("[Import] CSV 缺少列: " + ", ".join(missing))
+        return
 
     unreal.log("[Import] rows = " + str(len(rows)))
 
@@ -34,7 +43,7 @@ def main():
             item.set_editor_property("Icon", unreal.load_asset(icon_path))
 
         effects = []
-        for path in [p.strip() for p in row.get("StatEffects", "").split(";") if p.strip()]:
+        for path in build_effect_paths_from_row(row):
             asset = unreal.load_asset(path)
             if asset:
                 effects.append(asset.generated_class())
